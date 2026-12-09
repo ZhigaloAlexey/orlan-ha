@@ -39,7 +39,7 @@ The integration reads your panel's data from the site — arm status of every gr
 **HACS (custom repository)**
 
 1. HACS → ⋮ (top right) → **Custom repositories**.
-2. Add `https://github.com/YOUR-GITHUB-USER/YOUR-REPO`, category **Integration**.
+2. Add `https://github.com/ZhigaloAlexey/orlan-ha`, category **Integration**.
 3. Find **OIB Orlan Security** in HACS and click **Download**.
 4. Restart Home Assistant.
 5. **Settings → Devices & services → Add integration → OIB Orlan Security**.
@@ -247,7 +247,7 @@ MIT
 **HACS (власний репозиторій)**
 
 1. HACS → ⋮ (праворуч угорі) → **Custom repositories** (Користувацькі репозиторії).
-2. Додайте `https://github.com/YOUR-GITHUB-USER/YOUR-REPO`, категорія **Integration** (Інтеграція).
+2. Додайте `https://github.com/ZhigaloAlexey/orlan-ha`, категорія **Integration** (Інтеграція).
 3. Знайдіть **OIB Orlan Security** у HACS і натисніть **Download** (Завантажити).
 4. Перезапустіть Home Assistant.
 5. **Налаштування → Пристрої та служби → Додати інтеграцію → OIB Orlan Security**.
