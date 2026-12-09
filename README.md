@@ -46,7 +46,7 @@ The integration reads your panel's data from the site — arm status of every gr
 
 **Manual**
 
-Copy the `custom_components/orlan` folder into `/config/custom_components/`, restart Home Assistant and add the integration as in step 5.
+Copy the `custom_components/orlan` folder into `/homeassistant/custom_components/orlan` (or `/config/custom_components/orlan` in some setups), restart Home Assistant and add the integration as in step 5.
 
 ### Configuration
 
@@ -66,7 +66,7 @@ Update interval and channel timeout can be changed later: **Settings → Devices
 
 Everything is created **automatically** from the data on the site: groups, zones, PGM outputs and communication channels (SIM 1, SIM 2, Wi-Fi — whichever your panel has). One Home Assistant device is created per panel. If you add or remove groups, zones or outputs on the site, reload the integration (or restart Home Assistant). Items that disappear become *unavailable*.
 
-> Entity names are currently created in Russian (as in the source code). You can rename any entity in Home Assistant.
+> > Configuration dialogs (`config_flow` / options) are translated via `translations/en.json`. Entity names and values from the panel/site may depend on the site data language or Home Assistant settings; you can also rename any entity in Home Assistant.
 
 #### Group arm status — `alarm_control_panel` (one per group)
 
@@ -254,7 +254,7 @@ MIT
 
 **Вручну**
 
-Скопіюйте папку `custom_components/orlan` до `/config/custom_components/`, перезапустіть Home Assistant і додайте інтеграцію, як у кроці 5.
+Скопіюйте папку `custom_components/orlan` до `/homeassistant/custom_components/orlan` (або `/config/custom_components/orlan` у деяких установках), перезапустіть Home Assistant і додайте інтеграцію, як у кроці 5.
 
 ### Налаштування
 
@@ -274,7 +274,7 @@ MIT
 
 Усе створюється **автоматично** за даними з сайту: групи, зони, виходи PGM та канали зв'язку (SIM 1, SIM 2, Wi-Fi — залежно від вашої панелі). Для кожної панелі створюється один пристрій Home Assistant. Якщо на сайті додати або видалити групи, зони чи виходи — перезавантажте інтеграцію (або Home Assistant). Елементи, що зникли, стають *недоступними*.
 
-> Назви сутностей наразі створюються російською (як у вихідному коді). Будь-яку сутність можна перейменувати в Home Assistant.
+> Назви сутностей і дані з панелі/сайту можуть залежати від мови даних на сайті або налаштувань Home Assistant; будь-яку сутність також можна перейменувати в Home Assistant.
 
 #### Стан охорони груп — `alarm_control_panel` (по одній на групу)
 
