@@ -36,32 +36,47 @@ The integration reads your panel's data from the site — arm status of every gr
 
 ### Installation
 
-#### Install from the HACS marketplace (recommended)
-
 **Requirements:** Home Assistant with [HACS](https://hacs.xyz) installed and set up.
+
+#### Option 1 — HACS marketplace
 
 1. In the Home Assistant sidebar open **HACS**.
 2. Click **Explore & download repositories** (bottom-right corner; in older HACS versions: **Integrations → + Explore & download repositories**).
-3. Type **Orlan** or **OIB Orlan Security** in the search field and open **OIB Orlan Security** from the results.
-4. Read the description and click **Download** (bottom-right corner).
-5. In the dialog keep the latest version selected and click **Download** again. Wait until the download is finished.
-6. Restart Home Assistant: **Settings → System → Restart** (HACS also shows a "Restart required" notice). Wait until Home Assistant is back online.
-7. Open **Settings → Devices & services** and click **+ Add integration** (bottom-right corner).
-8. Type **OIB Orlan** in the search field and select **OIB Orlan Security**.
-9. Fill in the form (see [Configuration](#configuration)): site, email, password, update interval and channel timeout. Click **Submit**.
-10. If the login succeeds, the integration is added. Open it to see the panel device and all its entities. If you see **"Invalid email or password"**, check that you can log in on the selected site with the same credentials.
-11. Optionally assign the new device to an area.
+3. Type **Orlan** or **OIB Orlan Security** in the search field and open **OIB Orlan Security**.
+4. Click **Download**, keep the latest version selected and click **Download** again.
+5. Continue with [After the download](#after-the-download).
+
+If the integration is not found in the search, use Option 2.
+
+#### Option 2 — Add by link (custom repository)
+
+1. In HACS click **⋮** (top-right corner) → **Custom repositories**.
+2. In the **Repository** field paste the link:
+   `https://github.com/ZhigaloAlexey/orlan-ha`
+3. In the **Type** field select **Integration** and click **Add**. Close the dialog.
+4. Find **OIB Orlan Security** in HACS (search **Orlan**) and open it.
+5. Click **Download**, keep the latest version selected and click **Download** again.
+6. Continue with [After the download](#after-the-download).
+
+#### After the download
+
+1. Restart Home Assistant: **Settings → System → Restart**. Wait until it is back online.
+2. Open **Settings → Devices & services** and click **+ Add integration** (bottom-right corner).
+3. Type **OIB Orlan** in the search field and select **OIB Orlan Security**.
+4. Fill in the form (see [Configuration](#configuration)): site, email, password, update interval and channel timeout. Click **Submit**.
+5. If the login succeeds, the integration is added. Open it to see the panel device and all its entities. If you see **"Invalid email or password"**, check that you can log in on the selected site with the same credentials.
+6. Optionally assign the new device to an area.
 
 **Updating.** HACS shows a notification when a new version is available (also in **Settings → System → Updates**). Open **HACS → OIB Orlan Security → Update**, then restart Home Assistant.
 
-**The integration is not in the "Add integration" list?** Restart Home Assistant once more and refresh the browser page with `Ctrl+F5` (clears the cached list). If it is still missing, check **Settings → System → Logs** for errors from `custom_components.orlan`.
+**The integration is not in the "Add integration" list?** Restart Home Assistant once more and refresh the browser page with `Ctrl+F5`. If it is still missing, check **Settings → System → Logs** for errors from `custom_components.orlan`.
 
 #### Manual installation
 
-1. Download the latest release (`.zip`) from the GitHub repository's **Releases** page.
+1. Download the latest release (`.zip`) from the repository's [Releases](https://github.com/ZhigaloAlexey/orlan-ha/releases) page: https://github.com/ZhigaloAlexey/orlan-ha
 2. Copy the `custom_components/orlan` folder into `/homeassistant/custom_components/orlan` (or `/config/custom_components/orlan` in some setups).
 3. Restart Home Assistant.
-4. Add the integration as described in steps 7–9 above.
+4. Add the integration as described in steps 2–4 of [After the download](#after-the-download).
 
 ### Configuration
 
@@ -211,32 +226,47 @@ MIT
 
 ### Встановлення
 
-#### Встановлення з маркетплейсу HACS (рекомендовано)
-
 **Вимоги:** Home Assistant з установленим і налаштованим [HACS](https://hacs.xyz).
+
+#### Варіант 1 — маркетплейс HACS
 
 1. У бічному меню Home Assistant відкрийте **HACS**.
 2. Натисніть **Explore & download repositories** (у правому нижньому куті; у старіших версіях HACS: **Integrations → + Explore & download repositories**). У локалізованому інтерфейсі назва кнопки може відрізнятись.
-3. У полі пошуку введіть **Orlan** або **OIB Orlan Security** і відкрийте **OIB Orlan Security** у результатах.
-4. Прочитайте опис і натисніть **Download** (Завантажити) у правому нижньому куті.
-5. У вікні залиште обраною останню версію та знову натисніть **Download**. Дочекайтесь завершення завантаження.
-6. Перезапустіть Home Assistant: **Налаштування → Система → Перезапустити** (HACS також показує повідомлення «Потрібен перезапуск»). Дочекайтесь, поки Home Assistant знову буде доступний.
-7. Відкрийте **Налаштування → Пристрої та служби** і натисніть **+ Додати інтеграцію** (у правому нижньому куті).
-8. У полі пошуку введіть **OIB Orlan** і виберіть **OIB Orlan Security**.
-9. Заповніть форму (див. [Налаштування](#налаштування)): сайт, email, пароль, інтервал оновлення та таймаут каналу. Натисніть **Надіслати**.
-10. Якщо вхід успішний, інтеграцію додано. Відкрийте її, щоб побачити пристрій панелі та всі його сутності. Якщо з'явилось повідомлення **«Невірний email або пароль»**, перевірте, що з цими самими даними можна увійти на обраному сайті.
-11. За бажанням призначте новий пристрій області (кімнаті).
+3. У полі пошуку введіть **Orlan** або **OIB Orlan Security** і відкрийте **OIB Orlan Security**.
+4. Натисніть **Download** (Завантажити), залиште обраною останню версію та знову натисніть **Download**.
+5. Продовжте з розділу [Після завантаження](#після-завантаження).
+
+Якщо інтеграцію не знайдено в пошуку, скористайтесь варіантом 2.
+
+#### Варіант 2 — додавання за посиланням (власний репозиторій)
+
+1. У HACS натисніть **⋮** (праворуч угорі) → **Custom repositories** (Користувацькі репозиторії).
+2. У полі **Repository** (Репозиторій) вставте посилання:
+   `https://github.com/ZhigaloAlexey/orlan-ha`
+3. У полі **Type** (Тип) оберіть **Integration** (Інтеграція) і натисніть **Add** (Додати). Закрийте вікно.
+4. Знайдіть **OIB Orlan Security** у HACS (пошук **Orlan**) і відкрийте її.
+5. Натисніть **Download**, залиште обраною останню версію та знову натисніть **Download**.
+6. Продовжте з розділу [Після завантаження](#після-завантаження).
+
+#### Після завантаження
+
+1. Перезапустіть Home Assistant: **Налаштування → Система → Перезапустити**. Дочекайтесь, поки він знову буде доступний.
+2. Відкрийте **Налаштування → Пристрої та служби** і натисніть **+ Додати інтеграцію** (у правому нижньому куті).
+3. У полі пошуку введіть **OIB Orlan** і виберіть **OIB Orlan Security**.
+4. Заповніть форму (див. [Налаштування](#налаштування)): сайт, email, пароль, інтервал оновлення та таймаут каналу. Натисніть **Надіслати**.
+5. Якщо вхід успішний, інтеграцію додано. Відкрийте її, щоб побачити пристрій панелі та всі його сутності. Якщо з'явилось повідомлення **«Невірний email або пароль»**, перевірте, що з цими самими даними можна увійти на обраному сайті.
+6. За бажанням призначте новий пристрій області (кімнаті).
 
 **Оновлення.** HACS показує сповіщення, коли доступна нова версія (також у **Налаштування → Система → Оновлення**). Відкрийте **HACS → OIB Orlan Security → Update**, потім перезапустіть Home Assistant.
 
-**Інтеграції немає в списку «Додати інтеграцію»?** Ще раз перезапустіть Home Assistant і оновіть сторінку браузера через `Ctrl+F5` (очищає кешований список). Якщо її досі немає, перегляньте **Налаштування → Система → Журнали** — помилки від `custom_components.orlan`.
+**Інтеграції немає в списку «Додати інтеграцію»?** Ще раз перезапустіть Home Assistant і оновіть сторінку браузера через `Ctrl+F5`. Якщо її досі немає, перегляньте **Налаштування → Система → Журнали** — помилки від `custom_components.orlan`.
 
 #### Встановлення вручну
 
-1. Завантажте останній реліз (`.zip`) зі сторінки **Releases** репозиторію GitHub.
+1. Завантажте останній реліз (`.zip`) зі сторінки [Releases](https://github.com/ZhigaloAlexey/orlan-ha/releases) репозиторію: https://github.com/ZhigaloAlexey/orlan-ha
 2. Скопіюйте папку `custom_components/orlan` до `/homeassistant/custom_components/orlan` (або `/config/custom_components/orlan` у деяких установках).
 3. Перезапустіть Home Assistant.
-4. Додайте інтеграцію, як описано в кроках 7–9 вище.
+4. Додайте інтеграцію, як описано в кроках 2–4 розділу [Після завантаження](#після-завантаження).
 
 ### Налаштування
 
