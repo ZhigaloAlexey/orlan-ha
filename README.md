@@ -2,7 +2,7 @@
 
 [English](#english) · [Українська](#українська)
 
-![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg) ![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![HACS](https://img.shields.io/badge/HACS-Integration-orange.svg) ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -36,17 +36,32 @@ The integration reads your panel's data from the site — arm status of every gr
 
 ### Installation
 
-**HACS (custom repository)**
+#### Install from the HACS marketplace (recommended)
 
-1. HACS → ⋮ (top right) → **Custom repositories**.
-2. Add `https://github.com/ZhigaloAlexey/orlan-ha`, category **Integration**.
-3. Find **OIB Orlan Security** in HACS and click **Download**.
-4. Restart Home Assistant.
-5. **Settings → Devices & services → Add integration → OIB Orlan Security**.
+**Requirements:** Home Assistant with [HACS](https://hacs.xyz) installed and set up.
 
-**Manual**
+1. In the Home Assistant sidebar open **HACS**.
+2. Click **Explore & download repositories** (bottom-right corner; in older HACS versions: **Integrations → + Explore & download repositories**).
+3. Type **Orlan** or **OIB Orlan Security** in the search field and open **OIB Orlan Security** from the results.
+4. Read the description and click **Download** (bottom-right corner).
+5. In the dialog keep the latest version selected and click **Download** again. Wait until the download is finished.
+6. Restart Home Assistant: **Settings → System → Restart** (HACS also shows a "Restart required" notice). Wait until Home Assistant is back online.
+7. Open **Settings → Devices & services** and click **+ Add integration** (bottom-right corner).
+8. Type **OIB Orlan** in the search field and select **OIB Orlan Security**.
+9. Fill in the form (see [Configuration](#configuration)): site, email, password, update interval and channel timeout. Click **Submit**.
+10. If the login succeeds, the integration is added. Open it to see the panel device and all its entities. If you see **"Invalid email or password"**, check that you can log in on the selected site with the same credentials.
+11. Optionally assign the new device to an area.
 
-Copy the `custom_components/orlan` folder into `/homeassistant/custom_components/orlan` (or `/config/custom_components/orlan` in some setups), restart Home Assistant and add the integration as in step 5.
+**Updating.** HACS shows a notification when a new version is available (also in **Settings → System → Updates**). Open **HACS → OIB Orlan Security → Update**, then restart Home Assistant.
+
+**The integration is not in the "Add integration" list?** Restart Home Assistant once more and refresh the browser page with `Ctrl+F5` (clears the cached list). If it is still missing, check **Settings → System → Logs** for errors from `custom_components.orlan`.
+
+#### Manual installation
+
+1. Download the latest release (`.zip`) from the GitHub repository's **Releases** page.
+2. Copy the `custom_components/orlan` folder into `/homeassistant/custom_components/orlan` (or `/config/custom_components/orlan` in some setups).
+3. Restart Home Assistant.
+4. Add the integration as described in steps 7–9 above.
 
 ### Configuration
 
@@ -66,7 +81,7 @@ Update interval and channel timeout can be changed later: **Settings → Devices
 
 Everything is created **automatically** from the data on the site: groups, zones, PGM outputs and communication channels (SIM 1, SIM 2, Wi-Fi — whichever your panel has). One Home Assistant device is created per panel. If you add or remove groups, zones or outputs on the site, reload the integration (or restart Home Assistant). Items that disappear become *unavailable*.
 
-> > Configuration dialogs (`config_flow` / options) are translated via `translations/en.json`. Entity names and values from the panel/site may depend on the site data language or Home Assistant settings; you can also rename any entity in Home Assistant.
+> Configuration dialogs (`config_flow` / options) are translated via `translations/en.json`. Entity names and values from the panel/site may depend on the site data language or Home Assistant settings; you can also rename any entity in Home Assistant.
 
 #### Group arm status — `alarm_control_panel` (one per group)
 
@@ -129,58 +144,6 @@ The integration fires the following events on the Home Assistant event bus:
 
 You can use the entities and events in your own automations, scripts and dashboards, and send notifications to your phone, messenger or any other service.
 
-#### Examples
-
-Notify when a group is armed or disarmed:
-
-```yaml
-alias: Orlan — arm status changed
-triggers:
-  - trigger: event
-    event_type: orlan_arm_changed
-actions:
-  - action: notify.notify
-    data:
-      title: Security
-      message: >-
-        {{ trigger.event.data.group_name }}:
-        {{ trigger.event.data.old_state }} → {{ trigger.event.data.new_state }}
-```
-
-Notify when a zone is violated:
-
-```yaml
-alias: Orlan — zone violated
-triggers:
-  - trigger: event
-    event_type: orlan_zone_changed
-conditions:
-  - condition: template
-    value_template: "{{ trigger.event.data.new_state != 1 }}"
-actions:
-  - action: notify.notify
-    data:
-      message: "Zone: {{ trigger.event.data.zone_description }}"
-```
-
-Notify about power or battery problems:
-
-```yaml
-alias: Orlan — power or battery problem
-triggers:
-  - trigger: state
-    entity_id:
-      - binary_sensor.your_main_power_entity
-      - binary_sensor.your_battery_entity
-    to: "on"
-actions:
-  - action: notify.notify
-    data:
-      message: "{{ trigger.to_state.name }}: problem"
-```
-
-Replace the entity IDs with yours (**Settings → Devices & services → Entities**).
-
 ### Privacy and data storage
 
 - Your credentials are stored in Home Assistant's own configuration.
@@ -206,7 +169,11 @@ logger:
 - https://oib.systems
 - Sites: [orlan.ua](https://orlan.ua), [lun.ortus.io](https://lun.ortus.io)
 
-Keywords: OIB SYSTEMS, P-SEC, Orlan, Ortus, Lun, Лунь, LanCom, Лунь-11, Лунь-19, Лунь-23, Лунь-25, Лунь-27C, security panel, alarm, burglar alarm, охоронна сигналізація, охранная сигнализация, Home Assistant, HACS.
+**Keywords:** OIB SYSTEMS, P-SEC, Orlan, orlan.ua, Ortus, lun.ortus.io, Lun, Лунь, LanCom, Лунь-11 Mod3, Лунь-11 Mod4, Лунь-11 Mod5, Лунь-11 Mod6, Лунь-19, Лунь-23, Лунь-25, Лунь-25 Mod2, Лунь-27C, security panel, alarm panel, alarm system, burglar alarm, intruder alarm, home security, smart home, home automation, Home Assistant, HACS, custom integration, cloud polling, arm / disarm status, security zones, PGM output, battery monitoring, mains power monitoring, GSM, SIM, Wi-Fi channel test, event journal, охоронна сигналізація, охранная сигнализация, Ukraine.
+
+**Hashtags:**
+
+#HomeAssistant #HACS #HomeAssistantIntegration #CustomIntegration #SmartHome #HomeAutomation #HomeSecurity #AlarmSystem #AlarmPanel #SecurityPanel #BurglarAlarm #IntruderAlarm #Orlan #OrlanUA #Ortus #LunOrtus #Lun #Lun11 #Lun19 #Lun23 #Lun25 #Lun27C #LanCom #OIBSystems #PSEC #PGM #BatteryMonitoring #Ukraine #IoT #CloudPolling
 
 ### License
 
@@ -244,17 +211,32 @@ MIT
 
 ### Встановлення
 
-**HACS (власний репозиторій)**
+#### Встановлення з маркетплейсу HACS (рекомендовано)
 
-1. HACS → ⋮ (праворуч угорі) → **Custom repositories** (Користувацькі репозиторії).
-2. Додайте `https://github.com/ZhigaloAlexey/orlan-ha`, категорія **Integration** (Інтеграція).
-3. Знайдіть **OIB Orlan Security** у HACS і натисніть **Download** (Завантажити).
-4. Перезапустіть Home Assistant.
-5. **Налаштування → Пристрої та служби → Додати інтеграцію → OIB Orlan Security**.
+**Вимоги:** Home Assistant з установленим і налаштованим [HACS](https://hacs.xyz).
 
-**Вручну**
+1. У бічному меню Home Assistant відкрийте **HACS**.
+2. Натисніть **Explore & download repositories** (у правому нижньому куті; у старіших версіях HACS: **Integrations → + Explore & download repositories**). У локалізованому інтерфейсі назва кнопки може відрізнятись.
+3. У полі пошуку введіть **Orlan** або **OIB Orlan Security** і відкрийте **OIB Orlan Security** у результатах.
+4. Прочитайте опис і натисніть **Download** (Завантажити) у правому нижньому куті.
+5. У вікні залиште обраною останню версію та знову натисніть **Download**. Дочекайтесь завершення завантаження.
+6. Перезапустіть Home Assistant: **Налаштування → Система → Перезапустити** (HACS також показує повідомлення «Потрібен перезапуск»). Дочекайтесь, поки Home Assistant знову буде доступний.
+7. Відкрийте **Налаштування → Пристрої та служби** і натисніть **+ Додати інтеграцію** (у правому нижньому куті).
+8. У полі пошуку введіть **OIB Orlan** і виберіть **OIB Orlan Security**.
+9. Заповніть форму (див. [Налаштування](#налаштування)): сайт, email, пароль, інтервал оновлення та таймаут каналу. Натисніть **Надіслати**.
+10. Якщо вхід успішний, інтеграцію додано. Відкрийте її, щоб побачити пристрій панелі та всі його сутності. Якщо з'явилось повідомлення **«Невірний email або пароль»**, перевірте, що з цими самими даними можна увійти на обраному сайті.
+11. За бажанням призначте новий пристрій області (кімнаті).
 
-Скопіюйте папку `custom_components/orlan` до `/homeassistant/custom_components/orlan` (або `/config/custom_components/orlan` у деяких установках), перезапустіть Home Assistant і додайте інтеграцію, як у кроці 5.
+**Оновлення.** HACS показує сповіщення, коли доступна нова версія (також у **Налаштування → Система → Оновлення**). Відкрийте **HACS → OIB Orlan Security → Update**, потім перезапустіть Home Assistant.
+
+**Інтеграції немає в списку «Додати інтеграцію»?** Ще раз перезапустіть Home Assistant і оновіть сторінку браузера через `Ctrl+F5` (очищає кешований список). Якщо її досі немає, перегляньте **Налаштування → Система → Журнали** — помилки від `custom_components.orlan`.
+
+#### Встановлення вручну
+
+1. Завантажте останній реліз (`.zip`) зі сторінки **Releases** репозиторію GitHub.
+2. Скопіюйте папку `custom_components/orlan` до `/homeassistant/custom_components/orlan` (або `/config/custom_components/orlan` у деяких установках).
+3. Перезапустіть Home Assistant.
+4. Додайте інтеграцію, як описано в кроках 7–9 вище.
 
 ### Налаштування
 
@@ -337,58 +319,6 @@ MIT
 
 Сутності та події можна використовувати у власних автоматизаціях, сценаріях і на панелях керування, а також надсилати сповіщення на телефон, у месенджер або будь-який інший сервіс.
 
-#### Приклади
-
-Сповіщення про постановку або зняття групи з охорони:
-
-```yaml
-alias: Orlan — зміна стану охорони
-triggers:
-  - trigger: event
-    event_type: orlan_arm_changed
-actions:
-  - action: notify.notify
-    data:
-      title: Охорона
-      message: >-
-        {{ trigger.event.data.group_name }}:
-        {{ trigger.event.data.old_state }} → {{ trigger.event.data.new_state }}
-```
-
-Сповіщення про порушення зони:
-
-```yaml
-alias: Orlan — порушення зони
-triggers:
-  - trigger: event
-    event_type: orlan_zone_changed
-conditions:
-  - condition: template
-    value_template: "{{ trigger.event.data.new_state != 1 }}"
-actions:
-  - action: notify.notify
-    data:
-      message: "Зона: {{ trigger.event.data.zone_description }}"
-```
-
-Сповіщення про проблеми з живленням або АКБ:
-
-```yaml
-alias: Orlan — проблема живлення або АКБ
-triggers:
-  - trigger: state
-    entity_id:
-      - binary_sensor.your_main_power_entity
-      - binary_sensor.your_battery_entity
-    to: "on"
-actions:
-  - action: notify.notify
-    data:
-      message: "{{ trigger.to_state.name }}: проблема"
-```
-
-Замініть ідентифікатори сутностей на свої (**Налаштування → Пристрої та служби → Сутності**).
-
 ### Конфіденційність і зберігання даних
 
 - Ваші облікові дані зберігаються у власній конфігурації Home Assistant.
@@ -414,7 +344,11 @@ logger:
 - https://oib.systems
 - Сайти: [orlan.ua](https://orlan.ua), [lun.ortus.io](https://lun.ortus.io)
 
-Ключові слова: OIB SYSTEMS, P-SEC, Orlan, Ortus, Lun, Лунь, LanCom, Лунь-11, Лунь-19, Лунь-23, Лунь-25, Лунь-27C, охоронна сигналізація, охранная сигнализация, security panel, alarm, Home Assistant, HACS.
+**Ключові слова:** OIB SYSTEMS, P-SEC, Orlan, Орлан, orlan.ua, Ortus, lun.ortus.io, Лунь, LanCom, Лунь-11 Mod3, Лунь-11 Mod4, Лунь-11 Mod5, Лунь-11 Mod6, Лунь-19, Лунь-23, Лунь-25, Лунь-25 Mod2, Лунь-27C, охоронна сигналізація, охоронна панель, сигналізація, охорона, безпека дому, розумний дім, автоматизація дому, Home Assistant, HACS, інтеграція Home Assistant, стан охорони, постановка на охорону, зняття з охорони, зони, вихід PGM, моніторинг АКБ, моніторинг живлення, канал зв'язку, GSM, SIM, Wi-Fi, журнал подій, охранная сигнализация, Україна.
+
+**Хештеги:**
+
+#HomeAssistant #HACS #ІнтеграціяHomeAssistant #РозумнийДім #АвтоматизаціяДому #ОхороннаСигналізація #ОхороннаПанель #Сигналізація #Охорона #БезпекаДому #Лунь #Лунь11 #Лунь19 #Лунь23 #Лунь25 #Лунь27C #Орлан #OrlanUA #Ortus #LanCom #OIBSystems #PSEC #PGM #МоніторингАКБ #Україна #IoT
 
 ### Ліцензія
 
